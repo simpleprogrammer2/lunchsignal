@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Found! - LunchSignal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bumble-yellow: #FFD200;
+            --bumble-dark: #1E1E1E;
+            --bumble-gray: #757575;
+            --bumble-light: #F5F5F5;
+        }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: var(--bumble-light); 
+            margin: 0; 
+            padding: 20px; 
+            color: var(--bumble-dark);
+        }
+        .container { max-width: 500px; margin: 0 auto; }
+        h1 { font-weight: 700; text-align: center; font-size: 32px; margin-bottom: 20px; }
+        
+        .icebreaker-card { 
+            background: white; 
+            color: var(--bumble-dark);
+            padding: 30px; 
+            border-radius: 32px; 
+            margin: 20px 0; 
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+            border-left: 8px solid var(--bumble-yellow);
+        }
+        .icebreaker-card::after {
+            content: "💡";
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            font-size: 40px;
+            opacity: 0.1;
+        }
+        .icebreaker-text { 
+            font-style: italic; 
+            color: #424242; 
+            line-height: 1.6; 
+            font-size: 18px;
+        }
+        
+        .rating-section {
+            background: white;
+            padding: 25px;
+            border-radius: 24px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+            font-size: 30px;
+            cursor: pointer;
+        }
+        .star { color: #DDD; transition: color 0.2s; }
+        .star.active { color: var(--bumble-yellow); }
+
+        .btn { 
+            display: inline-block; 
+            background: var(--bumble-yellow); 
+            color: var(--bumble-dark); 
+            text-decoration: none; 
+            padding: 18px; 
+            border-radius: 30px; 
+            width: 100%; 
+            box-sizing: border-box;
+            text-align: center;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+        .secondary-btn {
+            background: #EEE;
+            color: var(--bumble-gray);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤝 Match Confirmed!</h1>
+        
+        <div style="text-align: center; margin-bottom: 20px;">
+            <p style="font-size: 18px; font-weight: 600; margin: 0;">{{ signal.user_handle }} is waiting for you.</p>
+            <p style="color: var(--bumble-gray); font-size: 14px;">📍 {{ signal.location }} • 🕒 {{ signal.time }}</p>
+        </div>
+
+        <div class="icebreaker-card">
+            <h3 style="color: var(--bumble-yellow); margin-top: 0;">AI ICEBREAKER</h3>
+            <div class="icebreaker-text">
+                {% if icebreaker %}
+                    {{ icebreaker | replace('\n', '<br>') | safe }}
+                {% else %}
+                    How about discussing why lunch is the ultimate high-signal event?
+                {% endif %}
+            </div>
+        </div>
+
+        <div style="background: var(--bumble-yellow); padding: 30px; border-radius: 32px; margin-bottom: 25px; text-align: center; box-shadow: 0 10px 30px rgba(255, 210, 0, 0.15);">
+            <h4 style="margin: 0 0 10px 0; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">💖 SUPPORT THIS QUEST</h4>
+            <a href="https://github.com/sponsors/simpleprogrammer2" style="background: var(--bumble-dark); color: white; text-decoration: none; padding: 16px 30px; border-radius: 30px; font-weight: 700; display: block; font-size: 14px;">SPONSOR @SIMPLEPROGRAMMER</a>
+        </div>
+
+        <a href="/" class="btn secondary-btn">Back to Home</a>
+    </div>
+
+    <script>
+        function rate(n) {
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((s, i) => {
+                if (i < n) s.classList.add('active');
+                else s.classList.remove('active');
+            });
+            // In a real app, this would trigger a POST to /rate
+            alert("Thanks! You rated this buddy " + n + " stars.");
+        }
+    </script>
+</body>
+</html>

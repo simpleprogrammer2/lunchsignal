@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-dotenv
+google-generativeai
+jinja2
+aiosqlite
+python-multipart
+authlib
+itsdangerous
+httpx

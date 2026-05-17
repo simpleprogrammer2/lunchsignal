@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Host Dashboard - LunchSignal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bumble-yellow: #FFD200;
+            --bumble-dark: #1E1E1E;
+            --bumble-gray: #757575;
+            --bumble-light: #F5F5F5;
+            --success-green: #4CAF50;
+            --danger-red: #F44336;
+        }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: var(--bumble-light); 
+            margin: 0; 
+            padding: 20px; 
+            color: var(--bumble-dark);
+        }
+        .container { max-width: 500px; margin: 0 auto; }
+        h1 { font-weight: 700; text-align: center; font-size: 28px; margin-bottom: 20px; }
+        
+        .premium-box {
+            background: #FFFDE7;
+            padding: 25px;
+            border-radius: 24px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 2px solid var(--bumble-yellow);
+        }
+        .premium-btn {
+            background: var(--bumble-dark);
+            color: white;
+            text-decoration: none;
+            padding: 14px 28px;
+            display: inline-block;
+            border-radius: 30px;
+            font-weight: 700;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .request-card { 
+            background: white; 
+            border-radius: 24px; 
+            margin-bottom: 20px; 
+            padding: 20px; 
+            display: flex; 
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+        .request-photo { 
+            width: 70px; 
+            height: 70px; 
+            border-radius: 20px; 
+            margin-right: 20px; 
+            object-fit: cover;
+        }
+        .request-info { flex-grow: 1; }
+        .name { font-weight: 700; font-size: 18px; }
+        .status-badge { 
+            display: inline-block; 
+            padding: 4px 12px; 
+            border-radius: 12px; 
+            font-size: 10px; 
+            font-weight: 700; 
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+        .status-pending { background: #E0E0E0; color: #616161; }
+        .status-accepted { background: #E8F5E9; color: var(--success-green); }
+        .status-denied { background: #FFEBEE; color: var(--danger-red); }
+
+        .btn-group { display: flex; gap: 10px; margin-top: 10px; }
+        .btn-approve { background: var(--success-green); color: white; border: none; padding: 10px 20px; border-radius: 20px; font-weight: 700; cursor: pointer; }
+        .btn-deny { background: #EEE; color: var(--bumble-dark); border: none; padding: 10px 20px; border-radius: 20px; font-weight: 700; cursor: pointer; }
+
+        .safety-card {
+            background: #FFFDE7;
+            color: var(--bumble-dark);
+            padding: 15px;
+            border-radius: 16px;
+            margin-top: 15px;
+            text-align: center;
+            border: 2px dashed var(--bumble-yellow);
+        }
+        .code { font-family: monospace; font-size: 24px; font-weight: 700; color: var(--bumble-dark); letter-spacing: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛠 Host Dashboard</h1>
+
+        <div style="background: var(--bumble-yellow); padding: 30px; border-radius: 32px; margin-bottom: 30px; text-align: center; box-shadow: 0 10px 30px rgba(255, 210, 0, 0.15); border: 1px solid rgba(0,0,0,0.05);">
+            <h3 style="margin: 0 0 10px 0; font-weight: 700; color: var(--bumble-dark); letter-spacing: 1px; font-size: 14px; text-transform: uppercase;">⚡️ BECOME A FOUNDING MEMBER</h3>
+            <p style="font-size: 13px; color: var(--bumble-dark); margin-bottom: 25px; opacity: 0.8; font-weight: 500;">Invest in the community agent infrastructure to keep LunchSignal alive.</p>
+            
+            <a href="https://github.com/sponsors/simpleprogrammer2" style="background: var(--bumble-dark); color: white; text-decoration: none; padding: 18px 30px; border-radius: 30px; font-weight: 700; display: block; font-size: 15px; transition: transform 0.2s;">SPONSOR @SIMPLEPROGRAMMER</a>
+        </div>
+        
+        <h3 style="margin-left: 10px">Matching Requests</h3>
+        {% if not requests %}
+        <p style="text-align: center; color: var(--bumble-gray); margin-top: 50px;">No one has signaled yet. Try sharing your link!</p>
+        {% endif %}
+        
+        {% for req in requests %}
+        <div class="request-card">
+            <img src="{{ req.joiner_photo }}" class="request-photo">
+            <div class="request-info">
+                <div class="name">{{ req.joiner_name }}</div>
+                <div class="status-badge status-{{ req.status }}">{{ req.status }}</div>
+                
+                {% if req.status == 'accepted' %}
+                <div class="safety-card">
+                    {% if not req.host_confirmed %}
+                        <div style="font-size: 13px; margin-bottom: 10px;">Are you at the location and ready?</div>
+                        <form action="/confirm-meet/{{ req.id }}" method="post" id="hostConfirmForm">
+                            <input type="hidden" name="signal_id" value="{{ signal_id }}">
+                            <input type="hidden" name="role" value="host">
+                            <button type="button" onclick="verifyLocation('hostConfirmForm')" class="btn-approve">Confirm Arrival</button>
+                        </form>
+                    {% else %}
+                        <div style="font-size: 10px; opacity: 0.8; margin-bottom: 5px;">VERIFICATION CODE</div>
+                        <div class="code">{{ req.safety_code }}</div>
+                        <div style="font-size: 11px; color: #666; margin-top: 5px;">Showing this code to your buddy. Expiring in 30 mins.</div>
+                    {% endif %}
+                </div>
+                {% endif %}
+...
+    <script>
+        function verifyLocation(formId) {
+            if ("geolocation" in navigator) {
+                navigator.geolocation.getCurrentPosition((position) => {
+                    // In a real app, we would verify lat/lng against the location name
+                    // For the bootstrap, we assume permission = arrival
+                    document.getElementById(formId).submit();
+                }, (error) => {
+                    alert("Location access is required to generate the safety code.");
+                });
+            } else {
+                alert("Your browser does not support location services.");
+            }
+        }
+    </script>
+
+                {% if req.status == 'pending' %}
+                <div class="btn-group">
+                    <form action="/approve/{{ req.id }}" method="post">
+                        <input type="hidden" name="signal_id" value="{{ signal_id }}">
+                        <button type="submit" class="btn-approve">Approve</button>
+                    </form>
+                    <form action="/deny/{{ req.id }}" method="post">
+                        <input type="hidden" name="signal_id" value="{{ signal_id }}">
+                        <button type="submit" class="btn-deny">Deny</button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+        
+        <p style="text-align: center; margin-top: 40px;">
+            <a href="/" style="color: var(--bumble-gray); text-decoration: none; font-size: 14px;">Back to Community Feed</a>
+        </p>
+    </div>
+</body>
+</html>

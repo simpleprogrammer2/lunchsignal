@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Lunch - LunchSignal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bumble-yellow: #FFD200;
+            --bumble-dark: #1E1E1E;
+            --bumble-gray: #757575;
+            --bumble-light: #F5F5F5;
+        }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: var(--bumble-light); 
+            margin: 0; 
+            padding: 20px; 
+            color: var(--bumble-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .container { 
+            max-width: 400px; 
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        h1 { font-weight: 700; font-size: 28px; margin-bottom: 10px; }
+        p { color: var(--bumble-gray); font-size: 14px; margin-bottom: 30px; }
+        input { 
+            width: 100%; 
+            padding: 16px; 
+            margin: 10px 0; 
+            border: 2px solid #F0F0F0; 
+            border-radius: 18px; 
+            font-family: inherit;
+            box-sizing: border-box;
+            font-size: 14px;
+            background: #FAFAFA;
+        }
+        input:focus {
+            border-color: var(--bumble-yellow);
+            outline: none;
+            background: white;
+        }
+        .btn { 
+            background: var(--bumble-yellow); 
+            color: var(--bumble-dark); 
+            border: none; 
+            padding: 18px; 
+            border-radius: 30px; 
+            cursor: pointer; 
+            width: 100%; 
+            font-size: 16px; 
+            font-weight: 700;
+            margin-top: 20px;
+        }
+        .cancel-link {
+            display: block;
+            margin-top: 20px;
+            color: var(--bumble-gray);
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👋 Who are you?</h1>
+        <p>Introduce yourself to the community. Hosts verify all buddies for high-signal talk.</p>
+        
+        <form action="/join/{{ signal_id }}" method="post">
+            <input type="text" name="name" placeholder="Your Full Name" required>
+            <input type="url" name="photo" placeholder="Your Photo URL (Square preferred)" required>
+            <button type="submit" class="btn">Request Match</button>
+        </form>
+        
+        <a href="/" class="cancel-link">Maybe later</a>
+    </div>
+</body>
+</html>

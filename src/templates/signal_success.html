@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signal Live! - LunchSignal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bumble-yellow: #FFD200;
+            --bumble-dark: #1E1E1E;
+            --bumble-gray: #757575;
+            --bumble-light: #F5F5F5;
+        }
+        body { font-family: 'Poppins', sans-serif; background: var(--bumble-light); display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .container { max-width: 450px; width: 100%; background: white; padding: 40px; border-radius: 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); text-align: center; }
+        .icon { font-size: 60px; margin-bottom: 20px; }
+        .dashboard-link { background: #FFFDE7; padding: 20px; border-radius: 20px; margin: 20px 0; font-size: 14px; color: #555; border: 2px solid var(--bumble-yellow); }
+        .btn { display: inline-block; background: var(--bumble-yellow); color: var(--bumble-dark); text-decoration: none; padding: 15px 30px; border-radius: 30px; margin-top: 10px; font-weight: 700; width: 100%; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🚀</div>
+        <h1>Signal Live!</h1>
+        <p>Your lunch side-quest is now visible to the community.</p>
+        
+        <p style="color: #666; font-size: 14px; margin-bottom: 30px;">Since you are signed in, you can always find this quest and manage requests from your home screen.</p>
+
+        <a href="/dashboard/{{ signal_id }}" class="btn">Manage Requests</a>
+        <a href="/" style="display: block; margin-top: 20px; color: var(--bumble-gray); text-decoration: none; font-size: 13px;">Back to Feed</a>
+    </div>
+    
+    <script>
+        // No longer need localStorage hack, we have real Auth now.
+    </script>
+</body>
+</html>

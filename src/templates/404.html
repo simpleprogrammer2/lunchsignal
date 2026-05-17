@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost at Sea - LunchSignal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bumble-yellow: #FFD200;
+            --bumble-dark: #1E1E1E;
+            --bumble-light: #F5F5F5;
+        }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: var(--bumble-light); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            margin: 0; 
+            overflow: hidden;
+        }
+        .container { 
+            max-width: 450px; 
+            text-align: center; 
+            padding: 40px;
+        }
+        .whale {
+            width: 200px;
+            height: auto;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        h1 { font-weight: 700; font-size: 48px; margin: 0; color: var(--bumble-dark); }
+        p { color: #666; font-size: 16px; margin-bottom: 30px; }
+        .btn { 
+            display: inline-block; 
+            background: var(--bumble-yellow); 
+            color: var(--bumble-dark); 
+            text-decoration: none; 
+            padding: 15px 40px; 
+            border-radius: 30px; 
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(255, 210, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Fancy Whale SVG -->
+        <svg class="whale" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10,60 C10,30 90,30 90,60 C90,80 70,90 50,90 C30,90 10,80 10,60 Z" fill="#FFD200"/>
+            <circle cx="70" cy="55" r="3" fill="#1E1E1E"/>
+            <path d="M20,60 Q10,50 5,60" stroke="#1E1E1E" stroke-width="2" fill="none"/>
+            <path d="M85,45 Q95,40 98,50" stroke="#FFD200" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <text x="45" y="80" font-family="Poppins" font-size="6" font-weight="bold" fill="white">404</text>
+        </svg>
+        
+        <h1>404</h1>
+        <p>You've drifted into deep water. This page doesn't exist in our high-signal community.</p>
+        
+        <a href="/" class="btn">Return to Shore</a>
+    </div>
+</body>
+</html>

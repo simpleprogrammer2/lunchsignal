@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - LunchSignal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bumble-yellow: #FFD200;
+            --bumble-dark: #1E1E1E;
+            --bumble-light: #F5F5F5;
+        }
+        body { font-family: 'Poppins', sans-serif; background: var(--bumble-light); display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .container { max-width: 400px; width: 100%; background: white; padding: 40px; border-radius: 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); text-align: center; }
+        h1 { font-weight: 700; margin-bottom: 10px; }
+        p { color: #666; font-size: 14px; margin-bottom: 30px; }
+        .login-btn { 
+            display: flex; align-items: center; justify-content: center; gap: 15px;
+            width: 100%; padding: 16px; border-radius: 30px; margin-bottom: 15px;
+            text-decoration: none; font-weight: 700; font-size: 15px; transition: transform 0.2s;
+        }
+        .login-btn:active { transform: scale(0.98); }
+        .google { background: #FFF; color: #424242; border: 2px solid #EEE; }
+        .facebook { background: #1877F2; color: white; }
+        .linkedin { background: #0077B5; color: white; }
+        .cancel-link { display: block; margin-top: 20px; color: #999; text-decoration: none; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍱 LunchSignal</h1>
+        <p>Verified identity ensures high-signal talk and community safety.</p>
+        
+        <a href="/login/google" class="login-btn google">
+            <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" width="20"> Continue with Google
+        </a>
+        <a href="/login/facebook" class="login-btn facebook">
+            <img src="https://cdn-icons-png.flaticon.com/512/124/124010.png" width="20" style="filter: brightness(0) invert(1);"> Continue with Facebook
+        </a>
+        <a href="/login/linkedin" class="login-btn linkedin">
+            <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" width="20" style="filter: brightness(0) invert(1);"> Continue with LinkedIn
+        </a>
+        
+        <a href="/" class="cancel-link">Not now</a>
+    </div>
+</body>
+</html>
