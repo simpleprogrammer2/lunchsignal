@@ -31,13 +31,37 @@
             max-width: 480px; 
             margin: 0 auto; 
         }
-        h1 { 
-            font-weight: 700; 
-            text-align: center; 
-            font-size: 28px;
-            margin-top: 20px;
-            margin-bottom: 5px;
+        .hero-section {
+            text-align: center;
+            padding: 50px 20px;
+            background: var(--bumble-yellow);
+            margin: -10px -10px 30px -10px;
+            border-radius: 0 0 50px 50px;
+            box-shadow: 0 15px 35px rgba(255, 210, 0, 0.2);
         }
+        .hero-section h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin: 0;
+            color: var(--bumble-dark);
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+        .promo-text {
+            font-size: 22px;
+            font-weight: 900;
+            margin: 15px 0 5px 0;
+            color: var(--bumble-dark);
+            text-transform: uppercase;
+        }
+        .promo-sub {
+            font-size: 15px;
+            font-weight: 600;
+            color: rgba(30, 30, 30, 0.7);
+            margin: 0;
+            line-height: 1.4;
+        }
+        
         .tagline {
             text-align: center;
             color: var(--bumble-gray);
@@ -164,9 +188,13 @@
     </style>
 </head>
 <body>
+    <div class="hero-section">
+        <h1>🍱 LUNCH SIGNAL</h1>
+        <p class="promo-text">NEVER EAT ALONE.</p>
+        <p class="promo-sub">Find smart buddies for high-signal talk.<br>Matches vanish in 30 minutes.</p>
+    </div>
+
     <div class="container">
-        <h1>🍱 LunchSignal</h1>
-        <div class="tagline">The Smart Side-Quest</div>
 
         <div style="text-align: center; margin-bottom: 25px;">
             {% if user %}
@@ -195,8 +223,8 @@
         </div>
 
         <!-- Viral Invite Button -->
-        <button onclick="shareApp()" class="btn" style="background: white; border: 2px solid var(--bumble-yellow); margin-bottom: 30px; font-size: 14px; padding: 12px;">
-            ✨ Tell a Buddy about LunchSignal
+        <button onclick="shareApp()" class="btn" style="background: var(--bumble-dark); color: white; border: none; margin-bottom: 30px; font-size: 15px; padding: 16px; width: 100%; border-radius: 20px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+            ✨ INVITE A BUDDY TO LUNCH
         </button>
         
         <h3 style="margin-left: 10px; font-size: 16px; color: var(--bumble-gray);">Nearby Signals</h3>
