@@ -12,284 +12,212 @@
     <meta property="og:url" content="https://lunchsignal.vercel.app">
     <meta name="twitter:card" content="summary_large_image">
     
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bumble-yellow: #FFD200;
-            --bumble-dark: #1E1E1E;
-            --bumble-gray: #757575;
-            --bumble-light: #F5F5F5;
+            --fb-blue: #1877F2;
+            --fb-green: #42B72A;
+            --fb-bg: #F0F2F5;
+            --fb-black: #1C1E21;
+            --fb-gray: #65676B;
+            --fb-border: #DADDE1;
         }
         body { 
-            font-family: 'Poppins', sans-serif; 
-            background: #FFF; 
+            font-family: 'Roboto', Helvetica, Arial, sans-serif; 
+            background: var(--fb-bg); 
             margin: 0; 
-            padding: 10px; 
-            color: var(--bumble-dark);
+            color: var(--fb-black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
         }
-        .container { 
-            max-width: 480px; 
-            margin: 0 auto; 
+        .main-wrapper {
+            display: flex;
+            width: 100%;
+            max-width: 980px;
+            padding: 20px;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
         }
-        .hero-section {
-            text-align: center;
-            padding: 50px 20px;
-            background: var(--bumble-yellow);
-            margin: -10px -10px 30px -10px;
-            border-radius: 0 0 50px 50px;
-            box-shadow: 0 15px 35px rgba(255, 210, 0, 0.2);
+        .left-col {
+            flex: 1;
+            min-width: 320px;
+            max-width: 500px;
+            padding-bottom: 20px;
         }
-        .hero-section h1 {
-            font-size: 48px;
+        .logo-text {
+            font-size: 60px;
             font-weight: 800;
+            color: var(--fb-blue);
             margin: 0;
-            color: var(--bumble-dark);
             letter-spacing: -2px;
-            line-height: 1;
         }
-        .promo-text {
-            font-size: 22px;
-            font-weight: 900;
-            margin: 15px 0 5px 0;
-            color: var(--bumble-dark);
-            text-transform: uppercase;
-        }
-        .promo-sub {
-            font-size: 15px;
-            font-weight: 600;
-            color: rgba(30, 30, 30, 0.7);
-            margin: 0;
-            line-height: 1.4;
+        .hero-statement {
+            font-size: 28px;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-top: -5px;
+            color: var(--fb-black);
         }
         
-        .tagline {
+        .right-col {
+            flex: 0 0 396px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .login-card {
+            background: #FFF;
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .1), 0 8px 16px rgba(0, 0, 0, .1);
             text-align: center;
-            color: var(--bumble-gray);
-            font-size: 13px;
-            margin-bottom: 25px;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
         }
-        
-        .vibe-pill {
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 10px;
-            font-weight: 700;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-        .vibe-chill { background: #E3F2FD; color: #1976D2; }
-        .vibe-deepdive { background: #F3E5F5; color: #7B1FA2; }
-        .vibe-debate { background: #FFF3E0; color: #F57C00; }
-        .vibe-action { background: #E8F5E9; color: #388E3C; }
 
+        .btn-fb {
+            background: var(--fb-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 20px;
+            font-weight: 700;
+            padding: 12px;
+            width: 100%;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 15px;
+        }
+        .btn-fb:hover { background: #166FE5; }
+        
+        .btn-create {
+            background: var(--fb-green);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: 700;
+            padding: 0 16px;
+            height: 48px;
+            line-height: 48px;
+            display: inline-block;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+        .btn-create:hover { background: #36A420; }
+
+        .divider {
+            border-bottom: 1px solid var(--fb-border);
+            margin: 20px 0;
+        }
+
+        .forgot-pass {
+            color: var(--fb-blue);
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .forgot-pass:hover { text-decoration: underline; }
+
+        .create-page-text {
+            font-size: 14px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .create-page-text b { cursor: pointer; }
+        .create-page-text b:hover { text-decoration: underline; }
+
+        /* Vibe Pills & Signal Cards (Facebook Style) */
+        .signal-container {
+            width: 100%;
+            max-width: 500px;
+            margin-top: 40px;
+        }
         .quest-card {
             background: white;
-            border-radius: 30px;
-            margin-bottom: 20px;
-            padding: 25px;
-            border: 1px solid #EEE;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
-            transition: transform 0.2s;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            padding: 12px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
         }
-        .quest-card:active { transform: scale(0.98); }
-        
         .host-strip {
             display: flex;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
         .host-photo {
             width: 40px;
             height: 40px;
-            border-radius: 14px;
-            margin-right: 12px;
-            object-fit: cover;
+            border-radius: 50%;
+            margin-right: 10px;
         }
         .host-handle {
             font-weight: 600;
-            font-size: 14px;
+            font-size: 15px;
         }
-
         .topic-text {
-            font-weight: 700;
-            font-size: 20px;
-            line-height: 1.3;
-            margin-bottom: 5px;
+            font-size: 16px;
+            margin-bottom: 8px;
         }
         .location-text {
             font-size: 13px;
-            color: var(--bumble-gray);
-            margin-bottom: 20px;
+            color: var(--fb-gray);
         }
 
-        .btn-join {
-            background: var(--bumble-yellow);
-            color: var(--bumble-dark);
-            text-decoration: none;
-            padding: 14px;
-            border-radius: 20px;
-            text-align: center;
-            display: block;
-            font-weight: 700;
-            font-size: 15px;
+        @media (max-width: 900px) {
+            body { align-items: flex-start; padding-top: 40px; }
+            .main-wrapper { flex-direction: column; text-align: center; }
+            .left-col { max-width: 100%; }
+            .hero-statement { font-size: 24px; padding: 0 20px; }
+            .right-col { width: 100%; max-width: 396px; }
         }
-        .btn-join.disabled {
-            background: #EEE;
-            color: #AAA;
-            cursor: not-allowed;
-            pointer-events: none;
-        }
-
-        .floating-add {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: var(--bumble-dark);
-            color: white;
-            width: 60px;
-            height: 60px;
-            border-radius: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            text-decoration: none;
-            z-index: 1000;
-        }
-
-        /* Form Modal Minimalist Overlay */
-        #signalModal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(255,255,255,0.98);
-            z-index: 2000;
-            padding: 30px;
-            box-sizing: border-box;
-            overflow-y: auto;
-        }
-        .form-close { font-size: 32px; font-weight: 700; cursor: pointer; float: right; }
-        .form-input { 
-            width: 100%; padding: 18px; margin: 15px 0; 
-            border: none; background: #F8F8F8; border-radius: 20px; 
-            font-family: inherit; font-size: 16px; box-sizing: border-box; 
-        }
-        .vibe-select { display: flex; gap: 10px; margin: 15px 0; overflow-x: auto; padding-bottom: 10px; }
-        .vibe-option { 
-            padding: 10px 20px; border-radius: 20px; background: #EEE; 
-            font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
-        }
-        .vibe-option.selected { background: var(--bumble-yellow); }
     </style>
 </head>
 <body>
-    <div class="hero-section">
-        <h1>🍱 LUNCH SIGNAL</h1>
-        <p class="promo-text">NEVER EAT ALONE.</p>
-        <p class="promo-sub">Find smart buddies for high-signal talk.<br>Matches vanish in 30 minutes.</p>
-    </div>
-
-    <div class="container">
-
-        <div style="text-align: center; margin-bottom: 25px;">
-            {% if user %}
-                <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px;">
-                    <img src="{{ user.photo }}" style="width: 32px; height: 32px; border-radius: 50%;">
-                    <span style="font-weight: 600; font-size: 14px;">Hey, {{ user.handle }}!</span>
-                    <a href="/logout" style="font-size: 11px; color: var(--bumble-gray);">Logout</a>
-                </div>
-            {% else %}
-                <a href="/login/google" class="btn" style="background: white; color: #424242; border: 2px solid #EEE; display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: auto; padding: 12px 25px; border-radius: 30px; font-size: 14px;">
-                    <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" width="18"> Sign in with Google to Start a Quest
-                </a>
-                <p style="font-size: 10px; color: var(--bumble-gray); margin-top: 8px;">More login options available on join.</p>
-            {% endif %}
+    <div class="main-wrapper">
+        <div class="left-col">
+            <h1 class="logo-text">lunchsignal</h1>
+            <p class="hero-statement">LunchSignal helps you connect and share a high-signal meal with people in your world.</p>
         </div>
 
-        <!-- Community Growth Progress Bar -->
-        <div class="quest-card" style="padding: 18px; background: #FFFDE7; color: var(--bumble-dark); border: 1px solid var(--bumble-yellow); border-radius: 24px; margin-bottom: 15px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                <span style="font-size: 10px; font-weight: 700; color: #C6A700; letter-spacing: 1px;">COMMUNITY GROWTH</span>
-                <span style="font-size: 10px; font-weight: 700;">65%</span>
-            </div>
-            <div style="height: 5px; background: rgba(0,0,0,0.05); border-radius: 10px; overflow: hidden;">
-                <div style="width: 65%; height: 100%; background: var(--bumble-yellow);"></div>
-            </div>
-        </div>
-
-        <!-- Viral Invite Button -->
-        <button onclick="shareApp()" class="btn" style="background: var(--bumble-dark); color: white; border: none; margin-bottom: 30px; font-size: 15px; padding: 16px; width: 100%; border-radius: 20px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
-            ✨ INVITE A BUDDY TO LUNCH
-        </button>
-        
-        <h3 style="margin-left: 10px; font-size: 16px; color: var(--bumble-gray);">Nearby Signals</h3>
-        
-        {% if user %}
-        <!-- My Quests Dynamic Section -->
-        <div id="myQuestsSection" style="margin-bottom: 30px;">
-            <h3 style="margin-left: 10px; font-size: 16px; color: var(--bumble-yellow); text-shadow: 0 0 1px rgba(0,0,0,0.1);">My Quests</h3>
-            <div id="myQuestsList">
-                {% for id in my_signals %}
-                <div class="quest-card" style="padding: 15px; background: #FFFDE7; border-color: var(--bumble-yellow);">
-                    <div style="font-size: 12px; font-weight: 700; color: #C6A700; margin-bottom: 5px;">QUEST YOU STARTED</div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 14px; font-weight: 600;">Manage side-quest #{{ id }}</span>
-                        <a href="/dashboard/{{ id }}" class="join-btn" style="padding: 6px 15px; font-size: 11px;">DASHBOARD</a>
+        <div class="right-col">
+            <div class="login-card">
+                {% if user %}
+                    <div style="padding: 20px 0;">
+                        <img src="{{ user.photo }}" style="width: 80px; height: 80px; border-radius: 50%; margin-bottom: 15px;">
+                        <h2 style="margin: 0;">Welcome, {{ user.handle }}!</h2>
+                        <p style="color: var(--fb-gray);">Ready for your next side-quest?</p>
+                        <a href="/logout" class="forgot-pass" style="display: block; margin-top: 10px;">Logout</a>
                     </div>
-                </div>
-                {% endfor %}
-                {% for req in my_requests %}
-                <div class="quest-card" style="padding: 15px;">
-                    <div style="font-size: 12px; font-weight: 700; color: #999; margin-bottom: 5px;">QUEST YOU JOINED</div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 14px; font-weight: 600;">Check match status #{{ req.id }}</span>
-                        <a href="/status/{{ req.id }}" class="join-btn" style="padding: 6px 15px; font-size: 11px; background: #1E1E1E; color: white;">STATUS</a>
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
-        {% endif %}
-        
-        {% for signal in signals %}
-        <div class="quest-card {% if signal.boosted %}boosted{% endif %}">
-            <div class="host-strip">
-                <img src="{{ signal.user_photo or 'https://via.placeholder.com/60' }}" class="host-photo">
-                <span class="host-handle" style="color: var(--bumble-gray); font-weight: 500;">Verified Host</span>
-            </div>
-            <div class="vibe-pill vibe-{{ (signal.vibe or 'chill').lower().replace(' ', '') }}">{{ signal.vibe or 'CHILL' }}</div>
-            <div class="topic-text">{{ signal.topic }}</div>
-            <div class="location-text">📍 {{ signal.location }} • {{ signal.time }}</div>
-            
-            <div style="display: flex; gap: 10px;">
-                {% if user and signal.user_social_id == user.id %}
-                    <!-- Owner Controls -->
-                    <a href="/dashboard/{{ signal.id }}" class="btn-join" style="flex: 2; background: #EEE; color: #666; font-size: 12px; display: flex; align-items: center; justify-content: center;">Manage</a>
-                    <form action="/delete-signal/{{ signal.id }}" method="post" style="flex: 1;">
-                        <button type="submit" class="btn-join" style="background: #FFEBEE; color: #D32F2F; font-size: 12px; width: 100%; border: none; cursor: pointer;">Delete</button>
-                    </form>
                 {% else %}
-                    <!-- Joiner Controls -->
-                    {% if signal.id in requested_signal_ids %}
-                        <form action="/cancel-request/{{ signal.id }}" method="post" style="flex: 2;">
-                            <button type="submit" class="btn-join" style="background: #EEE; color: #666; width: 100%; border: none; cursor: pointer;">Cancel Request</button>
-                        </form>
-                    {% else %}
-                        <a href="/join/{{ signal.id }}" class="btn-join" style="flex: 2;">Request Quest</a>
-                    {% endif %}
+                    <a href="/login/google" class="btn-fb">Log In with Google</a>
+                    <a href="#" class="forgot-pass">Forgotten password?</a>
+                    <div class="divider"></div>
+                    <a href="#" class="btn-create" onclick="{% if user %}document.getElementById('signalModal').style.display='block'{% else %}window.location.href='/login'{% endif %}">Create New Signal</a>
                 {% endif %}
             </div>
+            
+            <p class="create-page-text"><b>Create a Mission</b> for a celebrity, brand or business.</p>
+
+            {% if signals %}
+            <div class="signal-container">
+                <h3 style="font-size: 17px; margin-bottom: 10px; color: var(--fb-gray);">Recent Signals</h3>
+                {% for signal in signals %}
+                <div class="quest-card">
+                    <div class="host-strip">
+                        <img src="{{ signal.user_photo or 'https://via.placeholder.com/60' }}" class="host-photo">
+                        <div class="host-handle">Verified Host</div>
+                    </div>
+                    <div class="topic-text"><b>{{ signal.topic }}</b></div>
+                    <div class="location-text">📍 {{ signal.location }} • {{ signal.time }}</div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
         </div>
-        {% endfor %}
-        
-        {% if not signals %}
-        <p style="text-align: center; color: #999; margin-top: 50px;">No active signals. Be the first to start a side-quest!</p>
-        {% endif %}
     </div>
 
     <a href="#" class="floating-add" onclick="{% if user %}document.getElementById('signalModal').style.display='block'{% else %}window.location.href='/login'{% endif %}">+</a>
